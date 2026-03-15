@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 138 76% 97%;
+    --foreground: 220 26% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 26% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 26% 14%;
+
+    --primary: 142 69% 58%;
+    --primary-foreground: 220 26% 14%;
+
+    --secondary: 138 76% 97%;
+    --secondary-foreground: 220 26% 14%;
+
+    --muted: 138 40% 93%;
+    --muted-foreground: 220 13% 46%;
+
+    --accent: 27 96% 61%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 138 30% 88%;
+    --input: 138 30% 88%;
+    --ring: 142 69% 58%;
+
+    --radius: 1.5rem;
+
+    --font-display: 'Quicksand', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6, button, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .card-lift {
+    @apply transition-all duration-200;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px -8px hsl(142 69% 58% / 0.15);
+  }
+  .card-lift:active {
+    transform: scale(0.98);
+  }
+  .slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
